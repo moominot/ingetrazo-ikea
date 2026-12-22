@@ -12,6 +12,8 @@ El primer cop surt aquest avís, i el mòdul no funciona fins que s'accepta.
 2. Cerca per nom o número d'article. Només surten els productes que tenen model 3D.
 3. **Insereix** (o doble clic) i clica on va. És un component, amb un sol pas de desfer.
 
+**Amb la Biblioteca de Render Studio** (0.10.0 o posterior), el catàleg d'IKEA surt a la seva pestanya **Models**, a «On cercar ▸ En línia: IKEA», en lloc de tenir pestanya pròpia. Sense la Biblioteca, o amb una d'anterior, tot va a la pestanya de l'extensió.
+
 Amb la targeta **Filtra i ordena** es pot mirar una sola categoria dels resultats i ordenar-los per rellevància, nom o preu.
 
 Cada moble va a la **capa de la seva categoria** (per exemple «Sofàs i butaques»), dins la carpeta **Mobiliari** del panell de capes. Els noms de les categories són els d'IKEA, en la llengua de la botiga triada. Si la capa està amagada o bloquejada, el moble queda sense capa.

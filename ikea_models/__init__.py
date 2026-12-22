@@ -9,7 +9,7 @@ Install: copy the ``ikea_models`` folder into IngeTrazo's plugins folder (Extens
 """
 from __future__ import annotations
 
-__version__ = "0.4.0"
+__version__ = "0.5.0"
 
 
 def _language() -> str:
