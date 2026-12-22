@@ -91,7 +91,9 @@ class _Row(QStyledItemDelegate):
 
 
 class IkeaPanel(QWidget):
-    def __init__(self, app, cache: Path | None = None, get=service.fetch, persist: bool = True) -> None:
+    def __init__(self, app, cache: Path | None = None, get=service.fetch, persist: bool = True,
+                 embedded: bool = False) -> None:
+        """``embedded``: inside the Library's window, whose margins and header are not ours."""
         super().__init__()
         self.app, self._get, self._persist = app, get, persist
         self._cache = Path(cache) if cache else cache_folder()
@@ -102,7 +104,7 @@ class IkeaPanel(QWidget):
         self._known: set[str] = set()             # the articles listed so far
         self.bring_up = lambda: None              # (setup gives the one that shows this tab)
         lay = QVBoxLayout(self)
-        lay.setContentsMargins(6, 8, 6, 6)
+        lay.setContentsMargins(*(0, 2, 0, 0) if embedded else (6, 8, 6, 6))
         lay.setSpacing(8)
 
         self.help = QToolButton()
@@ -111,8 +113,9 @@ class IkeaPanel(QWidget):
         self.help.setAutoRaise(True)
         self.help.setToolTip(tr("What this is, and whose the models are"))
         self.help.clicked.connect(self._show_help)
-        self.header = HeaderTools(self, [self.help])
-        lay.addWidget(self.header.own_row)
+        self.header = None if embedded else HeaderTools(self, [self.help])
+        if self.header is not None:
+            lay.addWidget(self.header.own_row)
 
         top = QWidget()
         top.setStyleSheet(flat_style())
@@ -130,6 +133,8 @@ class IkeaPanel(QWidget):
         self.go.clicked.connect(self.search)
         row.addWidget(self.field, 1)
         row.addWidget(self.go)
+        if embedded:
+            row.addWidget(self.help)
         lay.addWidget(top)
 
         self.store = Card(tr("Store"), "store" if persist else "", icon="store", kind="column")

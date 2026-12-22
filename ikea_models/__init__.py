@@ -22,16 +22,24 @@ def setup(app) -> None:
     texts.LANGUAGE = _language
     from .panel import IkeaPanel
     from .terms import Guard, accepted
-    panel = IkeaPanel(app)
+    from . import library
+    sources = library.find()
+    panel = IkeaPanel(app, embedded=sources is not None)
     guard = Guard(panel)
-    dock = app.add_panel(texts.tr("IKEA Models"), guard, **icons.panel_icon(app, "armchair"))
-    panel.bring_up = lambda: app.show_panel(dock)
-    app.add_menu_action(texts.tr("IKEA Models…"), lambda: app.show_panel(dock),
+    if sources is not None:                       # a source of the Library, without a tab of its own
+        show = library.join(sources, guard)
+    else:
+        dock = app.add_panel(texts.tr("IKEA Models"), guard, **icons.panel_icon(app, "armchair"))
+
+        def show():
+            app.show_panel(dock)
+    panel.bring_up = show
+    app.add_menu_action(texts.tr("IKEA Models…"), show,
                         tip=texts.tr("Search IKEA's catalogue and place its 3D models in the drawing."))
     app.add_context_menu(lambda menu, selection: panel.context_menu(menu, selection) if accepted() else None)
-    if not accepted():                            # the first time the notice comes up by itself
+    if sources is None and not accepted():        # the first time the notice comes up by itself
         from PySide6.QtCore import QTimer
-        QTimer.singleShot(1500, lambda: app.show_panel(dock))
+        QTimer.singleShot(1500, show)
     if hasattr(app, "add_outliner_kind"):
         from .place import outliner_kind
         app.add_outliner_kind(lambda group: outliner_kind(group, app.key))
