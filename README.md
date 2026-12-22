@@ -1,5 +1,7 @@
 # IKEA Models per a IngeTrazo
 
+**Web de les extensions:** <https://moominot.github.io/extensions-ingetrazo/>
+
 Extensió **no oficial** que cerca al catàleg d'IKEA i col·loca els seus models 3D al dibuix, a mida real. Inspirada en l'add-on [IKEA Browser](https://github.com/shish/blender-ikea-browser) de Shish per al Blender (GPL-3.0-or-later).
 
 > **Descàrrec de responsabilitat.** Aquest mòdul no és oficial ni té cap relació amb IKEA. No inclou cap model: cada usuari els baixa directament d'IKEA, sota les seves condicions d'ús. Els models i les marques són dels seus propietaris. Ets responsable de complir aquestes condicions, també si comparteixes un dibuix que en contingui. El mòdul s'ofereix sense cap garantia i pot deixar de funcionar.
